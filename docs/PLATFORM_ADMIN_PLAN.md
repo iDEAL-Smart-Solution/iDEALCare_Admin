@@ -98,7 +98,7 @@ Following the strict layering guidelines in `iDEALCare-Server/AGENTS.md` (Contro
     {
       "name": "Grace Nursing Home",
       "legalName": "Grace Healthcare Services Ltd",
-      "domain": "gracecare.idealcare.ng",
+      "domain": "gracecare.idealsmartsolutions.com",
       "email": "contact@gracecare.ng",
       "phoneNumber": "+2348012345678",
       "address": "14 Medical Crescent",

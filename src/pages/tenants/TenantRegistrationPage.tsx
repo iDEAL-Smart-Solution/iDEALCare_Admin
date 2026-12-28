@@ -19,6 +19,8 @@ import { platformTenantsApi } from '../../api/platformTenantsApi';
 import { platformSubscriptionsApi } from '../../api/platformSubscriptionsApi';
 import type { SubscriptionPlan } from '../../types/subscription';
 
+const TENANT_DOMAIN_SUFFIX = '.idealsmartsolutions.com';
+
 export const TenantRegistrationPage: React.FC = () => {
   const navigate = useNavigate();
 
@@ -75,7 +77,7 @@ export const TenantRegistrationPage: React.FC = () => {
   const [domainAvailable, setDomainAvailable] = useState<boolean | null>(null);
 
   const fullDomain = formData.subdomain.trim()
-    ? `${formData.subdomain.trim().toLowerCase().replace(/[^a-z0-9-]/g, '')}.idealcare.ng`
+    ? `${formData.subdomain.trim().toLowerCase().replace(/[^a-z0-9-]/g, '')}${TENANT_DOMAIN_SUFFIX}`
     : '';
 
   const handleSubdomainChange = async (val: string) => {
@@ -84,7 +86,7 @@ export const TenantRegistrationPage: React.FC = () => {
     if (clean.length >= 3) {
       setIsCheckingDomain(true);
       try {
-        const check = await platformTenantsApi.checkDomainAvailability(`${clean}.idealcare.ng`);
+        const check = await platformTenantsApi.checkDomainAvailability(`${clean}${TENANT_DOMAIN_SUFFIX}`);
         setDomainAvailable(check.available);
       } catch {
         setDomainAvailable(true);
@@ -442,7 +444,7 @@ export const TenantRegistrationPage: React.FC = () => {
                     whiteSpace: 'nowrap',
                   }}
                 >
-                  .idealcare.ng
+                  {TENANT_DOMAIN_SUFFIX}
                 </span>
               </div>
               <div style={{ marginTop: '6px', fontSize: '0.8125rem', display: 'flex', alignItems: 'center', gap: '6px' }}>
